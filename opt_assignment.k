@@ -1,0 +1,35 @@
+namespace opt_assignment;
+
+import std;
+import .internal.core;
+
+struct AssignResult {
+    ok:         bool   = false,
+    rc:         i64    = 0,
+    n:          i64    = 0,
+    total_cost: i64    = 0,
+    match_col:  i64[4] = [0; 4],
+}
+
+fn assignment_diagnostic(rc: i64) -> const u8[:] {
+    if rc == 0 { return "ok"; }
+    if rc == 1 { return "invalid assignment matrix order (1..4)"; }
+    return "negative assignment cost unsupported";
+}
+
+fn assign(costs: const i64[:], n: i64) -> AssignResult {
+    if n < 1 || n > 4 || costs.len != n * n {
+        return AssignResult { ok: false, rc: 1, .. };
+    }
+    for i in 0..costs.len {
+        if costs[i] < 0 { return AssignResult { ok: false, rc: 2, .. }; }
+    }
+    var cur_perm:  i64[4] = [0; 4];
+    var best_perm: i64[4] = [0; 4];
+    var found = false;
+    var best_cost: i64 = 0;
+    core::dfs_assign(costs, n, 0, 0, 0, cur_perm[..], found, best_cost, best_perm[..]);
+    var out = AssignResult { ok: true, rc: 0, n: n, total_cost: best_cost, .. };
+    for i in 0..n { out.match_col[i] = best_perm[i]; }
+    return out;
+}
