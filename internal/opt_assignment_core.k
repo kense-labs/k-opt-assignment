@@ -1,4 +1,4 @@
-namespace core;
+namespace opt_assignment_core;
 
 import std;
 

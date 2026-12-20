@@ -1,7 +1,7 @@
 namespace opt_assignment;
 
 import std;
-import .internal.core;
+import .internal.opt_assignment_core;
 
 struct AssignResult {
     ok:         bool   = false,
@@ -28,7 +28,7 @@ fn assign(costs: const i64[:], n: i64) -> AssignResult {
     var best_perm: i64[4] = [0; 4];
     var found = false;
     var best_cost: i64 = 0;
-    core::dfs_assign(costs, n, 0, 0, 0, cur_perm[..], found, best_cost, best_perm[..]);
+    opt_assignment_core::dfs_assign(costs, n, 0, 0, 0, cur_perm[..], found, best_cost, best_perm[..]);
     var out = AssignResult { ok: true, rc: 0, n: n, total_cost: best_cost, .. };
     for i in 0..n { out.match_col[i] = best_perm[i]; }
     return out;
