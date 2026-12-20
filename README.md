@@ -1,6 +1,6 @@
 # k-opt-assignment
 
-K1670 · 任务指派 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1670 · 任务指派 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 精确最小费用二分图任务指派求解器（n <= 4），保证一一双射并输出全局最小总费用。
 
@@ -11,7 +11,7 @@ K1670 · 任务指派 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import opt_assignment;`：
 
 ```sh
-k add kense-labs/k-opt-assignment --version "^0.1.0"
+k add kense-labs/k-opt-assignment --version "^0.1.1"
 k lock
 k audit
 ```
